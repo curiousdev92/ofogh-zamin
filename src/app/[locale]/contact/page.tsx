@@ -127,6 +127,30 @@ export default async function ContactPage({ params }: Props) {
                   <p className="mt-1 text-xs text-muted-foreground">{t.details.messagingNote}</p>
                 </DetailRow>
                 <DetailRow label={t.details.hoursLabel}>{t.details.hours}</DetailRow>
+                <DetailRow label={t.details.addressLabel}>
+                  {SITE.address[l]}
+                  <br />
+                  {l === "fa" ? (
+                    <iframe
+                      title="map-iframe"
+                      className="mt-4 rounded-2xl overflow-hidden"
+                      src="https://neshan.org/maps/iframe/places/9b468704a48eb9259d7a1634a188b1c2#c35.536-51.620-15z-0p/35.536156999999996/51.61429"
+                      width="100%"
+                      height="450"
+                      allowFullScreen
+                      loading="lazy"
+                    ></iframe>
+                  ) : (
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d202.90864628943459!2d51.6145932!3d35.5404046!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f91e90004aef295%3A0xce50910b959008b5!2z2qnYp9ix2K7Yp9mG2Ycg2KrZiNmE24zYr9in2Kog2LTbjNix2KLZhNin2Kog2Ygg2KfYqti12KfZhNin2Kog2KjYsdmG2KzbjCDYp9mB2YIg2LLZhduM2YYo2b7YsdmI2LHYr9mHKQ!5e0!3m2!1sen!2s!4v1798094297737!5m2!1sen!2s"
+                      width="100%"
+                      height="450"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    ></iframe>
+                  )}
+                </DetailRow>
               </dl>
             </div>
 

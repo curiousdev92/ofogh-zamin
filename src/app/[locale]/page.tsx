@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { HeroSection } from "@/components/home/HeroSection";
 import { CategoryCard } from "@/components/product/CategoryCard";
 import { ProductCard } from "@/components/product/ProductCard";
 import { buttonVariants, Container, Section } from "@/components/ui";
-import { HeroSection } from "@/components/home/HeroSection";
 import { Locale } from "@/lib/i18n/config";
 import { getDictionaries } from "@/lib/i18n/getDictionary";
 import { localeHref } from "@/lib/i18n/href";
@@ -96,7 +96,7 @@ export default async function HomePage({ params }: Props) {
       <HeroSection locale={l} copy={home.hero} />
 
       {/* Featured categories */}
-      {/* <Section spacing="lg" className="bg-surface-muted">
+      <Section spacing="lg" className="bg-surface-muted">
         <Container>
           <SectionHeader
             eyebrow={home.featured.eyebrow}
@@ -116,10 +116,10 @@ export default async function HomePage({ params }: Props) {
             ))}
           </div>
         </Container>
-      </Section> */}
+      </Section>
 
       {/* Suggested products */}
-      {/* <Section spacing="lg">
+      <Section spacing="lg">
         <Container>
           <SectionHeader
             eyebrow={home.suggested.eyebrow}
@@ -134,7 +134,7 @@ export default async function HomePage({ params }: Props) {
             ))}
           </div>
         </Container>
-      </Section> */}
+      </Section>
 
       {/* CTA band */}
       <Section spacing="lg" className="bg-navy-900">
