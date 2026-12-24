@@ -1,12 +1,11 @@
-import Image from "next/image";
-import Link from "next/link";
-
+import heroImageDesktop from "@/../public/images/hero-desktop.png";
+import HeroImageMobile from "@/../public/images/hero-mobile.png";
 import { buttonVariants, Container } from "@/components/ui";
 import type { Locale } from "@/lib/i18n/config";
 import { localeHref } from "@/lib/i18n/href";
 import type { HomeMessages } from "@/lib/i18n/messages";
-
-import heroImage from "@/../public/images/hero.png";
+import Image from "next/image";
+import Link from "next/link";
 
 type Props = {
   locale: Locale;
@@ -15,34 +14,28 @@ type Props = {
 
 export function HeroSection({ locale, copy }: Props) {
   return (
-    <section
-      aria-label="Hero"
-      className="relative isolate flex min-h-[90svh] items-end overflow-hidden md:min-h-[82svh]"
-    >
+    <section aria-label="Hero" className="relative h-[90svh] overflow-hidden md:h-[82svh]">
       {/* ── Background photo ─────────────────────────────── */}
       <Image
-        src={heroImage}
+        src={heroImageDesktop}
         alt="Ofogh Zamin factory exterior"
-        fill
         priority
-        quality={90}
         placeholder="blur"
-        sizes="100vw"
-        className="object-cover object-center"
+        className="hidden md:block min-h-full min-w-full object-center object-cover"
       />
-
-      {/* ── Gradient overlay — deep navy from bottom-start, fades toward top-end ── */}
-      {/* ltr: gradient goes left→right  |  rtl: mirrored automatically via logical */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-900 via-transparent"
+      <Image
+        src={HeroImageMobile}
+        alt="Ofogh Zamin factory exterior"
+        priority
+        placeholder="blur"
+        className="md:hidden min-h-full min-w-full object-center object-cover"
       />
 
       {/* ── Content ──────────────────────────────────────── */}
-      <Container className="relative z-10 pb-16 pt-32 md:pb-24 md:pt-40">
-        <div className="max-w-2xl p-4 ps-11 backdrop-blur-md">
+      <Container className="absolute top-0 right-0 z-10 bg-linear-to-t md:bg-linear-to-l from-navy-900 via-navy-900/70 py-8 bottom-0 flex items-end">
+        <div className="max-w-2xl p-4 ps-11 max-sm:p-0">
           {/* Headline */}
-          <h1 className="mt-6 text-4xl uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 text-3xl uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
             {copy.title}
           </h1>
 
@@ -52,13 +45,13 @@ export function HeroSection({ locale, copy }: Props) {
           </p>
 
           {/* CTAs */}
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="sm:mt-10 mt-2 flex md:flex-wrap gap-4">
             <Link
               href={localeHref(locale, "/products")}
               className={buttonVariants({
                 variant: "accent",
                 size: "lg",
-                className: "border border-navy-900 shadow-lg",
+                className: "border border-navy-900 shadow-lg flex-1 max-sm:px-4",
               })}
             >
               {copy.primaryCta}
@@ -68,7 +61,8 @@ export function HeroSection({ locale, copy }: Props) {
               className={buttonVariants({
                 variant: "outline",
                 size: "lg",
-                className: "border-white/70 text-white hover:bg-white hover:text-navy-900",
+                className:
+                  "border-white/70 text-white hover:bg-white hover:text-navy-900! flex-1 max-sm:px-4",
               })}
             >
               {copy.secondaryCta}
@@ -76,6 +70,8 @@ export function HeroSection({ locale, copy }: Props) {
           </div>
         </div>
       </Container>
+
+      {/*  */}
     </section>
   );
 }
