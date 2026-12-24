@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import { cn } from "@/lib/utils/cn";
 import { buttonVariants } from "@/components/ui";
 import { LanguageSwitcher } from "@/lib/i18n/LanguageSwitcher";
 import type { Locale } from "@/lib/i18n/config";
+import { cn } from "@/lib/utils/cn";
+import Link from "next/link";
+import { useState } from "react";
 
 type NavItem = { href: string; label: string };
 
@@ -27,7 +27,7 @@ export function MobileMenu({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}

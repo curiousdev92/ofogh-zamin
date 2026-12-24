@@ -6,6 +6,7 @@ import { localeHref } from "@/lib/i18n/href";
 import type { CommonMessages } from "@/lib/i18n/messages";
 import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
 export function Header({ locale, messages }: { locale: Locale; messages: CommonMessages }) {
@@ -21,8 +22,11 @@ export function Header({ locale, messages }: { locale: Locale; messages: CommonM
   return (
     <header className="sticky top-0 z-50 border-b border-border backdrop-blur-lg bg-white/30">
       <Container className="relative flex h-16 items-center justify-between gap-4">
-        <Link href={localeHref(locale)} aria-label={messages.brand.name}>
-          {/* <Logo name={messages.brand.name} /> */}
+        <Link
+          href={localeHref(locale)}
+          aria-label={messages.brand.name}
+          className="flex gap-3 items-center"
+        >
           <Image
             src={LogoImage}
             alt="logo"
@@ -30,10 +34,11 @@ export function Header({ locale, messages }: { locale: Locale; messages: CommonM
             width={48}
             height={48}
           />
+          <Logo name={messages.brand.seoName} />
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -46,7 +51,7 @@ export function Header({ locale, messages }: { locale: Locale; messages: CommonM
         </nav>
 
         {/* Desktop actions */}
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <LanguageSwitcher currentLocale={locale} />
           <span aria-hidden className="h-5 w-px bg-border" />
           <Link

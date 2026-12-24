@@ -14,8 +14,7 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span aria-hidden className="block h-5 w-1.5 bg-gold-500" />
+    <span className={className}>
       <span
         className={cn(
           "text-base font-bold uppercase tracking-[0.2em]",
