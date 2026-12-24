@@ -2,6 +2,7 @@
 
 import { localeOrigin } from "@/lib/site";
 import { cn } from "@/lib/utils/cn";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -148,9 +149,9 @@ export function LanguageSwitcher({
           triggerTone,
         )}
       >
-        <GlobeIcon />
+        <Globe size={16} />
         <span className="tracking-wide">{localeCode[currentLocale]}</span>
-        <ChevronIcon open={open} />
+        <ChevronDown size={16} />
       </button>
 
       <AnimatePresence>
@@ -185,7 +186,11 @@ export function LanguageSwitcher({
                   )}
                 >
                   <span>{localeLabels[locale]}</span>
-                  {isActive && <CheckIcon />}
+                  {isActive ? (
+                    <span className="text-gold-400">
+                      <Check size={16} />
+                    </span>
+                  ) : null}
                 </button>
               );
             })}
@@ -193,60 +198,5 @@ export function LanguageSwitcher({
         ) : null}
       </AnimatePresence>
     </div>
-  );
-}
-
-/* ---- Inline icons (no icon library in this project) ----------------------- */
-
-function GlobeIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      className="h-4 w-4"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18" />
-      <path d="M12 3c2.6 2.9 3.9 6 3.9 9s-1.3 6.1-3.9 9c-2.6-2.9-3.9-6-3.9-9s1.3-6.1 3.9-9Z" />
-    </svg>
-  );
-}
-
-function ChevronIcon({ open }: { open: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      className={cn("h-3.5 w-3.5 transition-transform duration-150", open && "rotate-180")}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      className="h-4 w-4 text-gold-400"
-    >
-      <path d="m20 6-11 11-5-5" />
-    </svg>
   );
 }

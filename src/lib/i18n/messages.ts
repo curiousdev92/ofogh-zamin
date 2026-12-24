@@ -64,6 +64,7 @@ export type HomeMessages = {
     subtitle: string;
     viewAll: string;
   };
+  advantages: string[];
   cta: {
     title: string;
     subtitle: string;

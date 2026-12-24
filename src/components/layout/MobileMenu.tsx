@@ -105,12 +105,8 @@ export function MobileMenu({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22, delay: 0.08 + items.length * 0.07 }}
             >
-              <div className="flex flex-col gap-1.5">
-                <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                  {languageLabel}
-                </span>
-                <LanguageSwitcher currentLocale={currentLocale} align="start" />
-              </div>
+              <LanguageSwitcher currentLocale={currentLocale} align="start" />
+
               <Link
                 href={cta.href}
                 onClick={() => setOpen(false)}

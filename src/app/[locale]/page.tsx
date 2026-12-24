@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { HeroAdvantages } from "@/components/home/AdvantagesSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { CategoryCard } from "@/components/product/CategoryCard";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -42,7 +43,7 @@ function SectionHeader({
   linkHref,
   linkLabel,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle: string;
   linkHref: string;
@@ -51,9 +52,11 @@ function SectionHeader({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
-        <span className="text-xs font-semibold uppercase tracking-widest text-gold-700">
-          {eyebrow}
-        </span>
+        {eyebrow ? (
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-700">
+            {eyebrow}
+          </span>
+        ) : null}
         <h2 className="mt-2 text-2xl  uppercase tracking-tight sm:text-3xl">{title}</h2>
         <p className="mt-3 text-steel-600">{subtitle}</p>
       </div>
@@ -86,7 +89,6 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   const l = locale as Locale;
   const { home } = await loadCopy(l);
-
   const categories = getFeaturedCategories();
   const products = getFeaturedProducts();
 
@@ -95,11 +97,14 @@ export default async function HomePage({ params }: Props) {
       {/* Hero */}
       <HeroSection locale={l} copy={home.hero} />
 
+      {/* Advantages Section */}
+      <HeroAdvantages copy={home.advantages} locale={l} />
+
       {/* Featured categories */}
       <Section spacing="lg" className="bg-surface-muted">
         <Container>
           <SectionHeader
-            eyebrow={home.featured.eyebrow}
+            // eyebrow={home.featured.eyebrow}
             title={home.featured.title}
             subtitle={home.featured.subtitle}
             linkHref={localeHref(l, "/products")}

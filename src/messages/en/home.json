@@ -19,6 +19,12 @@
     "subtitle": "A sample of frequently specified fittings from across the range.",
     "viewAll": "All products"
   },
+  "advantages": [
+    "Guaranteed quality in compliance with national standards",
+    "Advanced manufacturing with modern technology",
+    "Professional support and specialist consultation",
+    "Fast delivery across the country"
+  ],
   "cta": {
     "title": "Need a specific fitting or a bulk quote?",
     "subtitle": "Tell us your sizes, threads and quantities — we'll come back with availability and pricing.",

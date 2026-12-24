@@ -33,7 +33,7 @@ export function HeroSection({ locale, copy }: Props) {
 
       {/* ── Content ──────────────────────────────────────── */}
       <Container className="absolute top-0 right-0 z-10 bg-linear-to-t md:bg-linear-to-l from-navy-900 via-navy-900/70 py-8 bottom-0 flex items-end">
-        <div className="max-w-2xl p-4 ps-11 max-sm:p-0">
+        <div className="max-w-2xl p-4 ps-11 max-sm:p-0 mb-20">
           {/* Headline */}
           <h1 className="mt-6 text-3xl uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
             {copy.title}
