@@ -1,9 +1,10 @@
 "use client";
 
+import { localeOrigin } from "@/lib/site";
 import { cn } from "@/lib/utils/cn";
+import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { localeOrigin } from "@/lib/site";
 import { Locale, locales } from "./config";
 
 // Display names shown in the menu — always written in the target language.
@@ -152,38 +153,45 @@ export function LanguageSwitcher({
         <ChevronIcon open={open} />
       </button>
 
-      <div
-        ref={panelRef}
-        role="menu"
-        aria-label="Language"
-        onKeyDown={onPanelKeyDown}
-        className={cn(
-          "absolute z-50 mt-1 w-44 border border-border bg-surface shadow-md transition-[opacity,box-shadow,top] duration-300",
-          align === "start" ? "start-0" : "end-0",
-          open ? "visible opacity-100 top-full" : "invisible opacity-0 top-2/3",
-        )}
-      >
-        {locales.map((locale) => {
-          const isActive = locale === currentLocale;
-          return (
-            <button
-              key={locale}
-              type="button"
-              role="menuitem"
-              lang={locale}
-              aria-current={isActive ? "true" : undefined}
-              onClick={() => switchLocale(locale)}
-              className={cn(
-                "flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start text-sm transition-colors",
-                isActive ? "bg-navy-900 text-white" : "text-navy-900 hover:bg-steel-50",
-              )}
-            >
-              <span>{localeLabels[locale]}</span>
-              {isActive && <CheckIcon />}
-            </button>
-          );
-        })}
-      </div>
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            ref={panelRef}
+            role="menu"
+            aria-label="Language"
+            onKeyDown={onPanelKeyDown}
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className={cn(
+              "absolute max-lg:bottom-full lg:top-full z-50 mb-1 w-44 border border-border bg-surface shadow-md",
+              align === "start" ? "start-0" : "end-0",
+            )}
+          >
+            {locales.map((locale) => {
+              const isActive = locale === currentLocale;
+              return (
+                <button
+                  key={locale}
+                  type="button"
+                  role="menuitem"
+                  lang={locale}
+                  aria-current={isActive ? "true" : undefined}
+                  onClick={() => switchLocale(locale)}
+                  className={cn(
+                    "flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start text-sm transition-colors",
+                    isActive ? "bg-navy-900 text-white" : "text-navy-900 hover:bg-steel-50",
+                  )}
+                >
+                  <span>{localeLabels[locale]}</span>
+                  {isActive && <CheckIcon />}
+                </button>
+              );
+            })}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

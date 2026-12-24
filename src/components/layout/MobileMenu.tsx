@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui";
 import { LanguageSwitcher } from "@/lib/i18n/LanguageSwitcher";
 import type { Locale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils/cn";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -58,40 +59,69 @@ export function MobileMenu({
         </span>
       </button>
 
-      {open && (
-        <div
-          id="mobile-nav"
-          className="absolute inset-x-0 top-full border-b border-border bg-surface shadow-md"
-        >
-          <nav className="flex flex-col divide-y divide-border" aria-label="Mobile">
-            {items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="px-4 py-3.5 text-sm font-medium uppercase tracking-wide text-navy-900 hover:bg-steel-50"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center justify-between gap-4 border-t border-border p-4">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                {languageLabel}
-              </span>
-              <LanguageSwitcher currentLocale={currentLocale} align="start" />
-            </div>
-            <Link
-              href={cta.href}
-              onClick={() => setOpen(false)}
-              className={buttonVariants({ variant: "accent", size: "sm" })}
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id="mobile-nav"
+            className="absolute overflow-hidden inset-x-0 top-full border-b border-border bg-surface shadow-md"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+          >
+            <motion.nav
+              className="flex flex-col divide-y divide-border"
+              aria-label="Mobile"
+              variants={{
+                open: {
+                  transition: { staggerChildren: 0.07, delayChildren: 0.08 },
+                },
+              }}
+              initial="closed"
+              animate="open"
             >
-              {cta.label}
-            </Link>
-          </div>
-        </div>
-      )}
+              {items.map((item) => (
+                <motion.div
+                  key={item.href}
+                  variants={{
+                    closed: { opacity: 0, x: -12 },
+                    open: { opacity: 1, x: 0 },
+                  }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                >
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block px-4 py-3.5 text-sm font-medium uppercase tracking-wide text-navy-900 hover:bg-steel-50"
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.nav>
+            <motion.div
+              className="flex items-center justify-between gap-4 border-t border-border p-4"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, delay: 0.08 + items.length * 0.07 }}
+            >
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs uppercase tracking-wide text-muted-foreground">
+                  {languageLabel}
+                </span>
+                <LanguageSwitcher currentLocale={currentLocale} align="start" />
+              </div>
+              <Link
+                href={cta.href}
+                onClick={() => setOpen(false)}
+                className={buttonVariants({ variant: "accent", size: "sm" })}
+              >
+                {cta.label}
+              </Link>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
