@@ -98,7 +98,7 @@ export default async function HomePage({ params }: Props) {
       <HeroSection locale={l} copy={home.hero} />
 
       {/* Advantages Section */}
-      <HeroAdvantages copy={home.advantages} locale={l} />
+      <HeroAdvantages copy={home.advantages} />
 
       {/* Featured categories */}
       <Section spacing="lg" className="bg-surface-muted">

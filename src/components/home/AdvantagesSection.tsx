@@ -1,11 +1,9 @@
-import { Locale } from "@/lib/i18n/config";
 import { HomeMessages } from "@/lib/i18n/messages";
 import { CircleSpeedLines, HandshakeIcon, Settings, ShieldCheck } from "lucide-react";
 import { Fragment } from "react/jsx-runtime";
 import { Container } from "../ui";
 
 type Props = {
-  locale: Locale;
   copy: HomeMessages["advantages"];
 };
 
@@ -16,7 +14,7 @@ const icons = [
   <CircleSpeedLines size={36} />,
 ];
 
-export function HeroAdvantages({ locale, copy }: Props) {
+export function HeroAdvantages({ copy }: Props) {
   return (
     <section aria-label="Advantages" className="bg-surface-muted pt-10">
       <Container>
