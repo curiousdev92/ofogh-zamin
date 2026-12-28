@@ -1,4 +1,4 @@
-import LogoImage from "@/../public/images/icon.svg";
+import LogoImage from "@/../public/images/logox200.jpg";
 import { buttonVariants, Container } from "@/components/ui";
 import { LanguageSwitcher } from "@/lib/i18n/LanguageSwitcher";
 import type { Locale } from "@/lib/i18n/config";
