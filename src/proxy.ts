@@ -11,7 +11,7 @@ import { ORIGINS } from "./lib/site";
 const LOCALE_COOKIE = "NEXT_LOCALE";
 
 // Pages that should NOT be prefixed (api routes, _next, static files)
-const PUBLIC_PATHS = /^\/(_next|api|favicon|robots|sitemap|.*\..*)/;
+const PUBLIC_PATHS = /^\/(_next|api|admin|cms-media|favicon|robots|sitemap|.*\..*)/;
 
 // Parse an Accept-Language header into tags ordered by descending quality (q),
 // dropping entries the client explicitly rejects (q=0). Ties keep header order.

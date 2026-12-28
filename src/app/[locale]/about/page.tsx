@@ -9,6 +9,7 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { localeHref } from "@/lib/i18n/href";
 import type { AboutMessages } from "@/lib/i18n/messages";
 import { breadcrumbJsonLd, buildLocalizedMetadata } from "@/lib/i18n/seo";
+import { readCmsSettings } from "@/lib/cms/public";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -32,6 +33,33 @@ export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   const l = locale as Locale;
   const t = await loadCopy(l);
+  const settings = readCmsSettings(l);
+  const override = settings?.pages?.about;
+  const localized = (value: any, fallback: string) => {
+    if (!value) return fallback;
+    if (typeof value === "string") return value;
+    return value[l] || value.en || fallback;
+  };
+  const heroEyebrow = localized(override?.hero?.eyebrow, t.hero.eyebrow);
+  const heroTitle = localized(override?.hero?.title, t.hero.title);
+  const heroSubtitle = localized(override?.hero?.subtitle, t.hero.subtitle);
+  const storyTitle = localized(override?.story?.title, t.story.title);
+  const storyBody = Array.isArray(override?.story?.body)
+    ? override.story.body.map((paragraph: any) => localized(paragraph, "")).filter(Boolean)
+    : t.story.body;
+  const valuesTitle = localized(override?.values?.title, t.values.title);
+  const valuesItems = Array.isArray(override?.values?.items)
+    ? override.values.items.map((item: any, index: number) => ({
+        title: localized(item.title, t.values.items[index]?.title || ""),
+        body: localized(item.body, t.values.items[index]?.body || ""),
+      }))
+    : t.values.items;
+  const cta = {
+    title: localized(override?.cta?.title, t.cta.title),
+    subtitle: localized(override?.cta?.subtitle, t.cta.subtitle),
+    primary: localized(override?.cta?.primary, t.cta.primary),
+    secondary: localized(override?.cta?.secondary, t.cta.secondary),
+  };
 
   const breadcrumb = breadcrumbJsonLd(l, [
     { name: t.breadcrumb.home, pathname: "/" },
@@ -51,10 +79,10 @@ export default async function AboutPage({ params }: Props) {
           />
           <div className="mt-6 max-w-3xl">
             <span className="text-xs font-semibold uppercase tracking-widest text-gold-700">
-              {t.hero.eyebrow}
+              {heroEyebrow}
             </span>
-            <h1 className="mt-2 text-4xl  uppercase tracking-tight sm:text-5xl">{t.hero.title}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-steel-600">{t.hero.subtitle}</p>
+            <h1 className="mt-2 text-4xl  uppercase tracking-tight sm:text-5xl">{heroTitle}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-steel-600">{heroSubtitle}</p>
           </div>
         </Container>
       </Section>
@@ -63,9 +91,9 @@ export default async function AboutPage({ params }: Props) {
       <Section spacing="lg">
         <Container>
           <div className="max-w-3xl">
-            <h2 className="text-2xl  uppercase tracking-tight sm:text-3xl">{t.story.title}</h2>
+            <h2 className="text-2xl  uppercase tracking-tight sm:text-3xl">{storyTitle}</h2>
             <div className="mt-6 space-y-6 text-base leading-relaxed text-steel-700">
-              {t.story.body.map((para, i) => (
+              {storyBody.map((para: string, i: number) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
@@ -76,9 +104,9 @@ export default async function AboutPage({ params }: Props) {
       {/* Values */}
       <Section spacing="lg" className="bg-surface-muted">
         <Container>
-          <h2 className="text-2xl  uppercase tracking-tight sm:text-3xl">{t.values.title}</h2>
+          <h2 className="text-2xl  uppercase tracking-tight sm:text-3xl">{valuesTitle}</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.values.items.map((item, i) => (
+            {valuesItems.map((item: { title: string; body: string }, i: number) => (
               <div key={i} className="border border-border bg-surface p-6">
                 <div className="mb-4 h-8 w-8 border border-border-strong bg-navy-900 text-center text-lg font-bold leading-8 text-gold-400">
                   {i + 1}
@@ -97,9 +125,9 @@ export default async function AboutPage({ params }: Props) {
           <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-2xl  uppercase tracking-tight text-white sm:text-3xl">
-                {t.cta.title}
+                {cta.title}
               </h2>
-              <p className="mt-3 text-steel-300">{t.cta.subtitle}</p>
+              <p className="mt-3 text-steel-300">{cta.subtitle}</p>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link
@@ -110,7 +138,7 @@ export default async function AboutPage({ params }: Props) {
                   className: "whitespace-nowrap",
                 })}
               >
-                {t.cta.primary}
+                {cta.primary}
               </Link>
               <Link
                 href={localeHref(l, "/contact")}
@@ -121,7 +149,7 @@ export default async function AboutPage({ params }: Props) {
                     "whitespace-nowrap border-white text-white hover:bg-white hover:text-navy-900",
                 })}
               >
-                {t.cta.secondary}
+                {cta.secondary}
               </Link>
             </div>
           </div>

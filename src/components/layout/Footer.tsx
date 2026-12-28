@@ -6,18 +6,26 @@ import { localizeDigits } from "@/lib/utils/digits";
 import type { Locale } from "@/lib/i18n/config";
 import type { CommonMessages } from "@/lib/i18n/messages";
 import { Logo } from "./Logo";
+import { readCmsSettings } from "@/lib/cms/public";
 
 export function Footer({ locale, messages }: { locale: Locale; messages: CommonMessages }) {
   const year = new Date().getFullYear();
+  const settings = readCmsSettings(locale);
 
-  const companyLinks = [
+  const companyLinks = Array.isArray(settings?.footer?.navigation) ? settings.footer.navigation.map((item: any) => ({
+    href: item.href?.startsWith("/") ? localeHref(locale, item.href) : item.href,
+    label: item.label?.[locale] || item.label || item.title?.[locale] || item.title,
+  })) : [
     { href: localeHref(locale, "/about"), label: messages.nav.about },
     { href: localeHref(locale, "/blog"), label: messages.nav.blog },
     { href: localeHref(locale, "/contact"), label: messages.nav.contact },
   ];
 
-  const phoneLines = [...SITE.phones.landline, ...SITE.phones.mobile];
-  const { whatsapp } = SITE.phones;
+  const phoneLines = settings?.footer?.phones?.length
+    ? settings.footer.phones.map((phone: any) => ({ tel: phone.tel || phone, display: phone.display || phone.tel || phone }))
+    : [...SITE.phones.landline, ...SITE.phones.mobile];
+  const whatsapp = settings?.footer?.whatsapp || SITE.phones.whatsapp;
+  const email = settings?.footer?.email || SITE.email;
 
   return (
     <footer className="border-t border-navy-800 bg-navy-950 text-steel-300">
@@ -35,7 +43,7 @@ export function Footer({ locale, messages }: { locale: Locale; messages: CommonM
               {messages.footer.headings.company}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {companyLinks.map((l) => (
+              {companyLinks.map((l: { href: string; label: string }) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-steel-300 transition-colors hover:text-gold-400">
                     {l.label}
@@ -56,10 +64,10 @@ export function Footer({ locale, messages }: { locale: Locale; messages: CommonM
                   dir="ltr"
                   className="text-steel-300 transition-colors hover:text-gold-400"
                 >
-                  {SITE.email}
+                  {email}
                 </a>
               </li>
-              {phoneLines.map((p) => (
+              {phoneLines.map((p: { tel: string; display: string }) => (
                 <li key={p.tel}>
                   <a
                     href={`tel:${p.tel}`}
@@ -87,7 +95,7 @@ export function Footer({ locale, messages }: { locale: Locale; messages: CommonM
 
         <div className="mt-12 flex flex-col gap-2 border-t border-navy-800 pt-6 text-xs text-steel-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {messages.brand.name}. {messages.footer.rights}
+            © {year} {settings?.footer?.copyright?.[locale] || settings?.footer?.copyright || messages.brand.name}. {settings?.footer?.rights?.[locale] || settings?.footer?.rights || messages.footer.rights}
           </p>
           <p className="uppercase tracking-widest">{messages.brand.tagline}</p>
         </div>

@@ -10,6 +10,7 @@ import type { ContactMessages } from "@/lib/i18n/messages";
 import { breadcrumbJsonLd, buildLocalizedMetadata } from "@/lib/i18n/seo";
 import { SITE } from "@/lib/site";
 import { localizeDigits } from "@/lib/utils/digits";
+import { readCmsSettings } from "@/lib/cms/public";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -56,6 +57,21 @@ export default async function ContactPage({ params }: Props) {
   const t = await loadCopy(l);
 
   const { landline, mobile, whatsapp } = SITE.phones;
+  const settings = readCmsSettings(l);
+  const override = settings?.pages?.contact;
+  const localized = (value: any, fallback: string) => {
+    if (!value) return fallback;
+    if (typeof value === "string") return value;
+    return value[l] || value.en || fallback;
+  };
+  const heroEyebrow = localized(override?.hero?.eyebrow, t.hero.eyebrow);
+  const heroTitle = localized(override?.hero?.title, t.hero.title);
+  const heroSubtitle = localized(override?.hero?.subtitle, t.hero.subtitle);
+  const cmsEmail = settings?.footer?.email;
+  const cmsPhones = Array.isArray(settings?.footer?.phones) ? settings.footer.phones : null;
+  const cmsLandline = cmsPhones?.filter((phone: any) => phone.type === "landline") || landline;
+  const cmsMobile = cmsPhones?.filter((phone: any) => phone.type === "mobile") || mobile;
+  const cmsWhatsapp = settings?.footer?.whatsapp || whatsapp;
 
   const breadcrumb = breadcrumbJsonLd(l, [
     { name: t.breadcrumb.home, pathname: "/" },
@@ -75,10 +91,10 @@ export default async function ContactPage({ params }: Props) {
           />
           <div className="mt-6 max-w-3xl">
             <span className="text-xs font-semibold uppercase tracking-widest text-gold-700">
-              {t.hero.eyebrow}
+              {heroEyebrow}
             </span>
-            <h1 className="mt-2 text-4xl uppercase tracking-tight sm:text-5xl">{t.hero.title}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-steel-600">{t.hero.subtitle}</p>
+            <h1 className="mt-2 text-4xl uppercase tracking-tight sm:text-5xl">{heroTitle}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-steel-600">{heroSubtitle}</p>
           </div>
         </Container>
       </Section>
@@ -93,36 +109,36 @@ export default async function ContactPage({ params }: Props) {
               <dl className="mt-6 divide-y divide-border border-border">
                 <DetailRow label={t.details.emailLabel}>
                   <a
-                    href={`mailto:${SITE.email}`}
+                    href={`mailto:${cmsEmail || SITE.email}`}
                     dir="ltr"
                     className="inline-block break-all hover:text-gold-700"
                   >
-                    {SITE.email}
+                    {cmsEmail || SITE.email}
                   </a>
                 </DetailRow>
                 <DetailRow label={t.details.phoneLabel}>
                   <div className="flex flex-col gap-1">
-                    {landline.map((p) => (
+                    {(cmsLandline as typeof landline).map((p) => (
                       <PhoneLink key={p.tel} tel={p.tel} display={p.display} locale={l} />
                     ))}
                   </div>
                 </DetailRow>
                 <DetailRow label={t.details.mobileLabel}>
                   <div className="flex flex-col gap-1">
-                    {mobile.map((p) => (
+                    {(cmsMobile as typeof mobile).map((p) => (
                       <PhoneLink key={p.tel} tel={p.tel} display={p.display} locale={l} />
                     ))}
                   </div>
                 </DetailRow>
                 <DetailRow label={t.details.whatsappLabel}>
                   <a
-                    href={whatsapp.link}
+                    href={cmsWhatsapp.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     dir="ltr"
                     className="inline-block hover:text-gold-700"
                   >
-                    {localizeDigits(whatsapp.display, l)}
+                    {localizeDigits(cmsWhatsapp.display, l)}
                   </a>
                   <p className="mt-1 text-xs text-muted-foreground">{t.details.messagingNote}</p>
                 </DetailRow>

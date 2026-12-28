@@ -1,0 +1,5 @@
+html,
+body {
+  direction: rtl;
+  font-family: var(--font-kalameh), ui-sans-serif, system-ui, sans-serif;
+}
