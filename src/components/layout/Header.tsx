@@ -8,9 +8,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { readCmsSettings } from "@/lib/cms/public";
 
 export function Header({ locale, messages }: { locale: Locale; messages: CommonMessages }) {
-  const nav = [
+  const settings = readCmsSettings(locale);
+  const cmsNav = settings?.header?.navigation;
+  const nav = Array.isArray(cmsNav) ? cmsNav.map((item: any) => ({
+    href: item.href?.startsWith("/") ? localeHref(locale, item.href) : item.href,
+    label: item.label?.[locale] || item.label || item.title?.[locale] || item.title,
+  })) : [
     { href: localeHref(locale), label: messages.nav.home },
     { href: localeHref(locale, "/products"), label: messages.nav.products },
     { href: localeHref(locale, "/about"), label: messages.nav.about },
@@ -28,7 +34,7 @@ export function Header({ locale, messages }: { locale: Locale; messages: CommonM
           className="flex gap-3 items-center"
         >
           <Image
-            src={LogoImage}
+            src={settings?.header?.logo || LogoImage}
             alt="logo"
             className="bg-accent-foreground rounded-full shadow-2xl"
             width={48}
